@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f2">
+  <meta name="description" content="Explore measured fiber Bragg grating impact signals and the PGMSIF analysis workflow.">
+  <title>PGMSIF | FBG Impact Analysis</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./assets/demo-data.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#top" aria-label="PGMSIF home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span>PGMSIF<span class="brand-subtitle"> / FBG IMPACT ANALYSIS</span></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#explorer">Explore data</a>
+        <a href="#method">Method</a>
+        <a href="#findings">Findings</a>
+      </nav>
+      <a class="source-link" href="https://github.com/abhinav-ai07/FBG_Impact_Analysis">GitHub<span class="external" aria-hidden="true"></span></a>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="hero shell" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> OPTICAL SENSING RESEARCH</p>
+        <h1 id="hero-title">How fiber sensors<br>record an <em>impact.</em></h1>
+        <p class="hero-deck">Compare bare, copper-packaged, and steel-cased fiber Bragg gratings using recorded wavelength shifts and an interpretable analysis pipeline.</p>
+        <div class="hero-links">
+          <a class="button primary" href="#explorer">Explore the recordings</a>
+          <a class="button secondary" href="#method">See the method</a>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <div class="hero-figure-head">
+          <div><span class="signal-label">WAVELENGTH SHIFT</span><p>One recording. Three sensors.</p></div>
+          <span class="recording-tag">EXPERT 12</span>
+        </div>
+        <img src="./assets/hero-signal.png" width="1140" height="512" alt="Synchronized raw wavelength shifts in Expert 12. The bare fiber shows a distinct excursion near 3 seconds. The other channels stay near their starting levels.">
+        <figcaption><span><b class="bare"></b>Bare fiber</span><span><b class="copper"></b>Copper packaged</span><span><b class="steel"></b>Steel cased</span></figcaption>
+      </figure>
+    </section>
+
+    <div class="shell project-stats" aria-label="Dataset at a glance">
+      <div><strong>7</strong><span>Experimental recordings</span></div>
+      <div><strong>3</strong><span>FBG sensor channels</span></div>
+      <div><strong>50 <small>Hz</small></strong><span>Acquisition rate</span></div>
+      <div><strong>12 <small>/ 21</small></strong><span>Channel recordings flagged</span></div>
+    </div>
+
+    <section class="shell section" id="explorer" aria-labelledby="explorer-title">
+      <div class="section-head">
+        <div><p class="eyebrow"><span></span> SIGNAL EXPLORER</p><h2 id="explorer-title">Read the waveform.</h2></div>
+        <p>Start with Expert 12. Switch from raw to filtered to see how smoothing changes the brief bare-fiber excursion.</p>
+      </div>
+      <div class="explorer" id="signal-demo">
+        <div class="controls">
+          <label class="control-label" for="trial">Recording <select id="trial" aria-label="Recording"></select></label>
+          <fieldset class="segment"><legend>Signal</legend><div>
+            <label><input name="mode" type="radio" value="raw" checked><span>Raw</span></label>
+            <label><input name="mode" type="radio" value="filtered"><span>Filtered</span></label>
+          </div></fieldset>
+          <fieldset class="segment"><legend>Time range</legend><div>
+            <label><input name="window" type="radio" value="focus" checked><span>Transient</span></label>
+            <label><input name="window" type="radio" value="full"><span>Full recording</span></label>
+          </div></fieldset>
+          <button id="download" class="button secondary download" type="button">Download CSV</button>
+        </div>
+        <div id="channels" class="channel-options" role="group" aria-label="Visible sensor channels"></div>
+        <div id="waveform" class="waveform"></div>
+        <div class="chart-footer">
+          <p id="window-note"></p>
+          <p id="readout"></p>
+        </div>
+      </div>
+      <div class="detector-card">
+        <div><h3>Detector votes</h3><p>Two or more votes flag a channel for analysis. The four tests look for a prominent peak, a threshold crossing, rapid change, or a change in signal level or spread.</p></div>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Detector votes table">
+          <table>
+            <thead><tr><th scope="col">Sensor</th><th scope="col">Peak</th><th scope="col">Threshold</th><th scope="col">Derivative</th><th scope="col">Change point</th><th scope="col">Decision</th></tr></thead>
+            <tbody id="votes"></tbody>
+          </table>
+        </div>
+      </div>
+      <noscript><p class="notice">Enable JavaScript to explore the recordings and download samples.</p></noscript>
+    </section>
+
+    <section class="method-band" id="method" aria-labelledby="method-title">
+      <div class="shell section">
+        <div class="section-head">
+          <div><p class="eyebrow"><span></span> THE METHOD</p><h2 id="method-title">From signals to scores.</h2></div>
+          <p>PGMSIF stands for Physics-Guided Multi-Domain Signal Intelligence Framework. Each score traces back to measured waveform features.</p>
+        </div>
+        <ol class="method-steps">
+          <li><span class="step-icon">Δλ</span><h3>Prepare the signal</h3><p>Read the three wavelength channels, subtract their starting levels, and compare four smoothing filters.</p></li>
+          <li><span class="step-icon">2/4</span><h3>Flag a response</h3><p>Run peak, threshold, derivative, and change-point detectors. A flag requires at least two votes.</p></li>
+          <li><span class="step-icon">FFT</span><h3>Measure the response</h3><p>Extract timing and amplitude features, inspect the frequency spectrum, and separate slow and fast changes with wavelets.</p></li>
+          <li><span class="step-icon">0–1</span><h3>Compare installations</h3><p>Normalize selected features into four scores, then use statistics and exploratory machine learning to examine their patterns.</p></li>
+        </ol>
+        <a class="text-link" href="https://github.com/abhinav-ai07/FBG_Impact_Analysis/blob/59ee17b948fce509e20c0ad7f0a9e15cf84ca1bf/PIPELINE.md">Read the pipeline documentation</a>
+      </div>
+    </section>
+
+    <section class="shell section" id="findings" aria-labelledby="findings-title">
+      <div class="section-head">
+        <div><p class="eyebrow"><span></span> DATASET FINDINGS</p><h2 id="findings-title">What the indices reveal.</h2></div>
+        <p>Mean scores for the flagged cases, scaled from 0 to 1 within this dataset. Each column captures a different aspect of the measured response.</p>
+      </div>
+      <div class="findings-grid">
+        <div class="score-card">
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Mean score comparison">
+            <table class="scores">
+              <thead><tr><th scope="col">Installation</th><th scope="col">DSTI</th><th scope="col">PEI</th><th scope="col">SII</th><th scope="col">DRI</th></tr></thead>
+              <tbody>
+                <tr class="bare-row"><th scope="row">Bare fiber <small>7 flagged</small></th><td style="--v:58.8%">0.588</td><td style="--v:52.2%">0.522</td><td style="--v:87.3%">0.873</td><td style="--v:75.1%">0.751</td></tr>
+                <tr class="copper-row"><th scope="row">Copper packaged <small>3 flagged</small></th><td style="--v:25.4%">0.254</td><td style="--v:39.6%">0.396</td><td style="--v:57.5%">0.575</td><td style="--v:79.4%">0.794</td></tr>
+                <tr class="steel-row"><th scope="row">Steel cased <small>2 flagged</small></th><td style="--v:33.4%">0.334</td><td style="--v:34.5%">0.345</td><td style="--v:66.8%">0.668</td><td style="--v:97.7%">0.977</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <dl class="indices-key"><div><dt>DSTI</dt><dd>Dynamic Strain Transfer Index</dd></div><div><dt>PEI</dt><dd>Packaging Efficiency Index</dd></div><div><dt>SII</dt><dd>Signal Integrity Index</dd></div><div><dt>DRI</dt><dd>Dynamic Response Index</dd></div></dl>
+        </div>
+        <aside class="interpretation">
+          <h3>Interpret the scores alongside the traces.</h3>
+          <p>Bare fiber had the highest average DSTI, PEI, and SII among the flagged cases. Steel led on DRI, based on two cases.</p>
+          <p>Mounting position and coupling can influence the signals. The small, uneven sample limits what the scores can say about packaging or performance on new recordings.</p>
+          <a class="text-link" href="https://github.com/abhinav-ai07/FBG_Impact_Analysis/blob/59ee17b948fce509e20c0ad7f0a9e15cf84ca1bf/results/phase8/phase8_engineering_indices.csv">View the underlying results</a>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div><strong>PGMSIF</strong><p>Fiber Bragg grating impact analysis</p></div>
+      <div><a href="#top">Back to top</a><a href="https://github.com/abhinav-ai07/FBG_Impact_Analysis">Project repository</a></div>
+    </div>
+  </footer>
+</body>
+</html>

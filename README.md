@@ -7,6 +7,12 @@ An FBG sensor reflects a wavelength of light that changes as it deforms. This
 project analyzes those wavelength changes, identifies impact-like responses,
 measures their characteristics and explores differences between sensor configurations.
 
+## Interactive demo
+
+Open `demo/index.html` in a browser to explore the seven recordings, compare the
+three sensor configurations and see how the pipeline flags impacts. See the
+[demo guide](demo/README.md) for a short presentation walkthrough.
+
 ## Run the complete pipeline
 
 Use Python 3.11 or newer. CI uses Python 3.11 on Linux; Windows is also supported.
