@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f7f2">
+  <meta name="theme-color" content="#101e3b">
   <meta name="description" content="Explore measured fiber Bragg grating impact signals and the PGMSIF analysis workflow.">
   <title>PGMSIF | FBG Impact Analysis</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23153832'/%3E%3Cpath d='M8 14v4m4-8v12m4-16v20m4-16v12m4-8v4' stroke='%23a6eacb' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23101e3b'/%3E%3Cpath d='M8 14v4m4-8v12m4-16v20m4-16v12m4-8v4' stroke='%236becae' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./styles.css">
   <script src="./assets/demo-data.js" defer></script>
   <script src="./app.js" defer></script>
@@ -22,44 +22,50 @@
       <nav aria-label="Main navigation">
         <a href="#explorer">Explore data</a>
         <a href="#method">Method</a>
+        <a href="#wavelets">Wavelets</a>
         <a href="#findings">Findings</a>
       </nav>
-      <a class="source-link" href="https://github.com/abhinav-ai07/FBG_Impact_Analysis">GitHub<span class="external" aria-hidden="true"></span></a>
+      <div class="header-actions">
+        <img class="national-flag" src="./assets/india-flag.svg" width="42" height="28" alt="Flag of India">
+        <a class="source-link" href="https://github.com/abhinav-ai07/FBG_Impact_Analysis">GitHub</a>
+      </div>
     </div>
   </header>
 
   <main id="content">
-    <section class="hero shell" id="top" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow"><span></span> OPTICAL SENSING RESEARCH</p>
-        <h1 id="hero-title">How fiber sensors<br>record an <em>impact.</em></h1>
-        <p class="hero-deck">Compare bare, copper-packaged, and steel-cased fiber Bragg gratings using recorded wavelength shifts and an interpretable analysis pipeline.</p>
-        <div class="hero-links">
-          <a class="button primary" href="#explorer">Explore the recordings</a>
-          <a class="button secondary" href="#method">See the method</a>
+    <section class="intro" id="top" aria-labelledby="hero-title">
+      <div class="hero shell">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> OPTICAL SENSING RESEARCH</p>
+          <h1 id="hero-title">How fiber sensors<br>record an <em>impact.</em></h1>
+          <p class="hero-deck">An impact bends or stretches a fiber Bragg grating, shifting the wavelength it reflects. Explore real recordings from bare, copper-packaged, and steel-cased sensors.</p>
+          <div class="hero-links">
+            <a class="button primary" href="#explorer">Explore the recordings</a>
+            <a class="button secondary" href="#method">See the method</a>
+          </div>
         </div>
+        <figure class="hero-figure">
+          <div class="hero-figure-head">
+            <div><span class="signal-label">RAW WAVELENGTH SHIFT</span><p>One recording. Three sensors.</p></div>
+            <span class="recording-tag">EXPERT 12</span>
+          </div>
+          <img src="./assets/hero-signal.png" width="1140" height="512" alt="Synchronized raw wavelength shifts in Expert 12. The bare fiber shows a distinct excursion near 3 seconds. The other channels stay near their starting levels.">
+          <figcaption><span><b class="bare"></b>Bare fiber</span><span><b class="copper"></b>Copper packaged</span><span><b class="steel"></b>Steel cased</span></figcaption>
+        </figure>
       </div>
-      <figure class="hero-figure">
-        <div class="hero-figure-head">
-          <div><span class="signal-label">WAVELENGTH SHIFT</span><p>One recording. Three sensors.</p></div>
-          <span class="recording-tag">EXPERT 12</span>
-        </div>
-        <img src="./assets/hero-signal.png" width="1140" height="512" alt="Synchronized raw wavelength shifts in Expert 12. The bare fiber shows a distinct excursion near 3 seconds. The other channels stay near their starting levels.">
-        <figcaption><span><b class="bare"></b>Bare fiber</span><span><b class="copper"></b>Copper packaged</span><span><b class="steel"></b>Steel cased</span></figcaption>
-      </figure>
-    </section>
 
-    <div class="shell project-stats" aria-label="Dataset at a glance">
-      <div><strong>7</strong><span>Experimental recordings</span></div>
-      <div><strong>3</strong><span>FBG sensor channels</span></div>
-      <div><strong>50 <small>Hz</small></strong><span>Acquisition rate</span></div>
-      <div><strong>12 <small>/ 21</small></strong><span>Channel recordings flagged</span></div>
-    </div>
+      <div class="shell project-stats" aria-label="Dataset at a glance">
+        <div><strong>7</strong><span>Experimental recordings</span></div>
+        <div><strong>3</strong><span>FBG sensor channels</span></div>
+        <div><strong>50 <small>Hz</small></strong><span>Acquisition rate</span></div>
+        <div><strong>12 <small>/ 21</small></strong><span>Channel recordings flagged</span></div>
+      </div>
+    </section>
 
     <section class="shell section" id="explorer" aria-labelledby="explorer-title">
       <div class="section-head">
         <div><p class="eyebrow"><span></span> SIGNAL EXPLORER</p><h2 id="explorer-title">Read the waveform.</h2></div>
-        <p>Start with Expert 12. Switch from raw to filtered to see how smoothing changes the brief bare-fiber excursion.</p>
+        <p>Start with Expert 12 and look for the bare-fiber spike near 3 seconds. Switch to <strong>Filtered</strong> to see what smoothing does to that spike.</p>
       </div>
       <div class="explorer" id="signal-demo">
         <div class="controls">
@@ -82,7 +88,7 @@
         </div>
       </div>
       <div class="detector-card">
-        <div><h3>Detector votes</h3><p>Two or more votes flag a channel for analysis. The four tests look for a prominent peak, a threshold crossing, rapid change, or a change in signal level or spread.</p></div>
+        <div><h3>Detector votes</h3><p>Two or more votes flag a channel for analysis. Each column shows whether one of the four detectors fired for the selected recording.</p></div>
         <div class="table-scroll" tabindex="0" role="region" aria-label="Detector votes table">
           <table>
             <thead><tr><th scope="col">Sensor</th><th scope="col">Peak</th><th scope="col">Threshold</th><th scope="col">Derivative</th><th scope="col">Change point</th><th scope="col">Decision</th></tr></thead>
@@ -109,33 +115,63 @@
       </div>
     </section>
 
-    <section class="shell section" id="findings" aria-labelledby="findings-title">
+    <section class="shell section" id="wavelets" aria-labelledby="wavelets-title">
       <div class="section-head">
-        <div><p class="eyebrow"><span></span> DATASET FINDINGS</p><h2 id="findings-title">What the indices reveal.</h2></div>
-        <p>Mean scores for the flagged cases, scaled from 0 to 1 within this dataset. Each column captures a different aspect of the measured response.</p>
+        <div><p class="eyebrow"><span></span> WAVELET ANALYSIS</p><h2 id="wavelets-title">How fast did the signal change?</h2></div>
+        <p>Wavelets separate slow trends from rapid changes near a detected impact. These are averages over the 12 flagged sensor recordings.</p>
       </div>
       <div class="findings-grid">
-        <div class="score-card">
-          <div class="table-scroll" tabindex="0" role="region" aria-label="Mean score comparison">
-            <table class="scores">
-              <thead><tr><th scope="col">Installation</th><th scope="col">DSTI</th><th scope="col">PEI</th><th scope="col">SII</th><th scope="col">DRI</th></tr></thead>
-              <tbody>
-                <tr class="bare-row"><th scope="row">Bare fiber <small>7 flagged</small></th><td style="--v:58.8%">0.588</td><td style="--v:52.2%">0.522</td><td style="--v:87.3%">0.873</td><td style="--v:75.1%">0.751</td></tr>
-                <tr class="copper-row"><th scope="row">Copper packaged <small>3 flagged</small></th><td style="--v:25.4%">0.254</td><td style="--v:39.6%">0.396</td><td style="--v:57.5%">0.575</td><td style="--v:79.4%">0.794</td></tr>
-                <tr class="steel-row"><th scope="row">Steel cased <small>2 flagged</small></th><td style="--v:33.4%">0.334</td><td style="--v:34.5%">0.345</td><td style="--v:66.8%">0.668</td><td style="--v:97.7%">0.977</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <dl class="indices-key"><div><dt>DSTI</dt><dd>Dynamic Strain Transfer Index</dd></div><div><dt>PEI</dt><dd>Packaging Efficiency Index</dd></div><div><dt>SII</dt><dd>Signal Integrity Index</dd></div><div><dt>DRI</dt><dd>Dynamic Response Index</dd></div></dl>
+        <div class="score-card wavelet-card">
+          <table class="wavelet-scores" aria-label="Average wavelet metrics by sensor">
+            <thead><tr><th scope="col">Measure</th><th scope="col">Bare fiber <small>7 flagged</small></th><th scope="col">Copper <small>3 flagged</small></th><th scope="col">Steel <small>2 flagged</small></th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Wavelet energy</th><td>52,970</td><td>1,704</td><td>100.5</td></tr>
+              <tr><th scope="row">Approximation energy</th><td>52,190</td><td>1,037</td><td>39.75</td></tr>
+              <tr><th scope="row">Detail energy</th><td class="wavelet-high">785.8</td><td>666.4</td><td>60.71</td></tr>
+              <tr><th scope="row">Wavelet entropy <small>bits</small></th><td>0.646</td><td>1.513</td><td>1.851</td></tr>
+              <tr><th scope="row">Detail share</th><td>14.3%</td><td>40.2%</td><td class="wavelet-high">58.8%</td></tr>
+            </tbody>
+          </table>
+          <p class="table-note">Energy is in squared picometers (pm²). Approximation captures slow changes. Detail captures fast changes. Entropy describes how evenly the energy spreads across wavelet bands.</p>
         </div>
-        <aside class="interpretation">
-          <h3>Interpret the scores alongside the traces.</h3>
-          <p>Bare fiber had the highest average DSTI, PEI, and SII among the flagged cases. Steel led on DRI, based on two cases.</p>
-          <p>Mounting position and coupling can influence the signals. The small, uneven sample limits what the scores can say about packaging or performance on new recordings.</p>
-          <a class="text-link" href="https://github.com/abhinav-ai07/FBG_Impact_Analysis/blob/59ee17b948fce509e20c0ad7f0a9e15cf84ca1bf/results/phase8/phase8_engineering_indices.csv">View the underlying results</a>
+        <aside class="interpretation wavelet-takeaway">
+          <h3>Which sensor captured the transient best?</h3>
+          <p>Bare fiber had the highest average detail energy, driven largely by Expert 10. Steel had the largest share of its energy in fast changes and the lowest total energy.</p>
+          <p>Fast changes can include noise. The small, uneven set of flagged recordings leaves the overall ranking inconclusive.</p>
+          <a class="text-link" href="https://github.com/abhinav-ai07/FBG_Impact_Analysis/blob/59ee17b948fce509e20c0ad7f0a9e15cf84ca1bf/results/phase6/phase6_multidomain_features.csv">View the archived wavelet results</a>
         </aside>
       </div>
     </section>
+
+    <div class="findings-band">
+      <section class="shell section" id="findings" aria-labelledby="findings-title">
+        <div class="section-head">
+          <div><p class="eyebrow"><span></span> DATASET FINDINGS</p><h2 id="findings-title">What the indices reveal.</h2></div>
+          <p>Mean scores for the flagged cases, scaled from 0 to 1 within this dataset. Each column captures a different aspect of the measured response.</p>
+        </div>
+        <div class="findings-grid">
+          <div class="score-card">
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Mean score comparison">
+              <table class="scores">
+                <thead><tr><th scope="col">Installation</th><th scope="col">DSTI</th><th scope="col">PEI</th><th scope="col">SII</th><th scope="col">DRI</th></tr></thead>
+                <tbody>
+                  <tr class="bare-row"><th scope="row">Bare fiber <small>7 flagged</small></th><td style="--v:58.8%">0.588</td><td style="--v:52.2%">0.522</td><td style="--v:87.3%">0.873</td><td style="--v:75.1%">0.751</td></tr>
+                  <tr class="copper-row"><th scope="row">Copper packaged <small>3 flagged</small></th><td style="--v:25.4%">0.254</td><td style="--v:39.6%">0.396</td><td style="--v:57.5%">0.575</td><td style="--v:79.4%">0.794</td></tr>
+                  <tr class="steel-row"><th scope="row">Steel cased <small>2 flagged</small></th><td style="--v:33.4%">0.334</td><td style="--v:34.5%">0.345</td><td style="--v:66.8%">0.668</td><td style="--v:97.7%">0.977</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <dl class="indices-key"><div><dt>DSTI</dt><dd>Dynamic Strain Transfer Index</dd></div><div><dt>PEI</dt><dd>Packaging Efficiency Index</dd></div><div><dt>SII</dt><dd>Signal Integrity Index</dd></div><div><dt>DRI</dt><dd>Dynamic Response Index</dd></div></dl>
+          </div>
+          <aside class="interpretation">
+            <h3>Interpret the scores alongside the traces.</h3>
+            <p>Bare fiber had the highest average DSTI, PEI, and SII among the flagged cases. Steel led on DRI, based on two cases.</p>
+            <p>Mounting position and coupling can influence the signals. The small, uneven sample limits what the scores can say about packaging or performance on new recordings.</p>
+            <a class="text-link" href="https://github.com/abhinav-ai07/FBG_Impact_Analysis/blob/59ee17b948fce509e20c0ad7f0a9e15cf84ca1bf/results/phase8/phase8_engineering_indices.csv">View the underlying results</a>
+          </aside>
+        </div>
+      </section>
+    </div>
   </main>
 
   <footer class="site-footer">

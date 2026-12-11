@@ -19,7 +19,9 @@ Then open `http://localhost:8765/`.
    smoothing. Select **Full recording** to put it in context.
 3. Open Expert 9 to compare a different response. Review the detector votes
    separately from the displayed transient window.
-4. Finish with the four engineering indices and their experimental limitations.
+4. Open **Wavelets** and compare detail energy and detail share. Bare fiber led
+   on mean detail energy, while steel had the largest mean detail share.
+5. Finish with the four engineering indices and their experimental limitations.
 
 With the chart focused, use the left and right arrow keys to inspect individual
 samples. CSV export contains the displayed time range, signal type, and sensors.
@@ -30,6 +32,13 @@ The data bundle uses the repository's raw recordings, processed signals, Phase 4
 detector votes, Phase 8 engineering indices, and Phase 9 exploratory PCA outputs.
 The transient view uses an early change in the filtered bare channel as a visual
 reference. Detector votes describe the full channel recording.
+
+The wavelet table summarizes the Phase 6 feature CSV. The pipeline applies a
+four-level db4 transform to a window of up to 101 filtered samples around each
+flagged channel's earliest positive detector timestamp. Total, approximation,
+and detail energy are sums of squared coefficients. Detail share averages the
+per-case ratio of detail to total energy. The site converts archive energy from
+nm² to pm² and displays entropy in bits.
 
 The website reads a precomputed snapshot. To regenerate that snapshot from the
 repository data and recreate the preview figure:
