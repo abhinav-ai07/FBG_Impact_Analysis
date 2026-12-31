@@ -26,6 +26,12 @@ RAW_COLUMNS = {"FBG1": 5, "FBG2": 6, "FBG3": 7}
 MATERIAL_NAMES = {"FBG1": "Copper", "FBG2": "Bare", "FBG3": "Steel"}
 DETECTORS = ("Peak", "Threshold", "Derivative", "ChangePoint")
 INDICES = ("DSTI", "PEI", "SII", "DRI")
+WAVELET_ENERGIES = {
+    "totalEnergy": "Wavelet_Energy",
+    "approximationEnergy": "Approximation_Energy",
+    "detailEnergy": "Detail_Energy",
+}
+SQUARED_PM_PER_SQUARED_NM = 1_000_000
 
 
 def read_csv(path):
@@ -159,6 +165,50 @@ def read_indices(root, votes):
     ]
 
 
+def read_wavelet_summary(root, votes):
+    grouped = {channel["id"]: [] for channel in CHANNELS}
+    path = root / "results" / "phase6" / "phase6_multidomain_features.csv"
+    source_metrics = (*WAVELET_ENERGIES.values(), "Wavelet_Entropy")
+    seen = set()
+    for row in read_csv(path):
+        trial = expert_id(row["File"])
+        sensor = row["Sensor"]
+        channel = sensor.removesuffix("_processed")
+        key = trial, channel
+        if sensor != f"{channel}_processed" or key not in votes or key in seen:
+            raise ValueError(f"Unexpected wavelet record for Expert {trial} {sensor}")
+        seen.add(key)
+        flagged = sum(votes[key]) >= 2
+        expected = "IMPACT" if flagged else "NO IMPACT"
+        if row["Phase4_Result"] != expected:
+            raise ValueError(f"Wavelet record disagrees with the votes for Expert {trial} {channel}")
+        if not flagged:
+            if any(row[metric] for metric in source_metrics):
+                raise ValueError(f"Unexpected wavelet values for unflagged Expert {trial} {channel}")
+            continue
+
+        energies = {metric: number(row[column]) for metric, column in WAVELET_ENERGIES.items()}
+        total = energies["totalEnergy"]
+        approximation = energies["approximationEnergy"]
+        detail = energies["detailEnergy"]
+        if total <= 0 or min(approximation, detail) < 0 or not math.isclose(total, approximation + detail):
+            raise ValueError(f"Inconsistent wavelet energies for Expert {trial} {channel}")
+        grouped[channel].append({
+            **{metric: value * SQUARED_PM_PER_SQUARED_NM for metric, value in energies.items()},
+            "entropy": number(row["Wavelet_Entropy"]),
+            "detailShare": detail / total,
+        })
+    if seen != set(votes):
+        raise ValueError("Phase 4 and phase 6 do not contain the same channel-recordings")
+
+    # Average detail share by case so that louder recordings do not weigh more.
+    metrics = (*WAVELET_ENERGIES, "entropy", "detailShare")
+    return {
+        channel: {"count": len(rows), **{metric: fmean(row[metric] for row in rows) for metric in metrics}}
+        for channel, rows in grouped.items()
+    }
+
+
 def read_pca(root, votes):
     pca_path = root / "results" / "phase9" / "pca"
     variance = {
@@ -206,6 +256,7 @@ def build_data(root):
         "channels": CHANNELS,
         "trials": trials,
         "indices": read_indices(root, votes),
+        "waveletSummary": read_wavelet_summary(root, votes),
         "pca": read_pca(root, votes),
         "focusMethod": "Strongest absolute centered slope of the filtered bare trace from 2 to 8 seconds. Used for the initial chart view only.",
     }

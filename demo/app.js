@@ -9,6 +9,7 @@
     const windowNote = document.getElementById("window-note");
     const votesBody = document.getElementById("votes");
     const download = document.getElementById("download");
+    const sharedScale = document.getElementById("shared-scale");
     const svgNamespace = "http://www.w3.org/2000/svg";
     const dashPatterns = { FBG2: "", FBG1: "7 3", FBG3: "2 3" };
 
@@ -119,10 +120,14 @@
 
         let minimum = 0;
         let maximum = 0;
+        const scaleModes = sharedScale.checked ? ["raw", "filtered"] : [mode];
         for (const channel of channels) {
-            for (let i = first; i <= last; i++) {
-                minimum = Math.min(minimum, trial[mode][channel.id][i]);
-                maximum = Math.max(maximum, trial[mode][channel.id][i]);
+            for (const scaleMode of scaleModes) {
+                const samples = trial[scaleMode][channel.id];
+                for (let i = first; i <= last; i++) {
+                    minimum = Math.min(minimum, samples[i]);
+                    maximum = Math.max(maximum, samples[i]);
+                }
             }
         }
         const range = maximum - minimum || 2;
@@ -333,7 +338,7 @@
             const badge = document.createElement("span");
             const impact = votes.filter(Boolean).length >= 2;
             badge.className = `vote-decision ${impact ? "vote-impact" : "vote-no-impact"}`;
-            badge.textContent = impact ? "Impact" : "No impact";
+            badge.textContent = impact ? "Flagged" : "Not flagged";
             decision.append(badge);
             row.append(decision);
             return row;
@@ -353,6 +358,7 @@
         });
     }
     for (const input of channelInputs) input.addEventListener("change", render);
+    sharedScale.addEventListener("change", render);
 
     waveform.addEventListener("pointermove", event => {
         if (event.pointerType === "mouse") inspectPointer(event);
