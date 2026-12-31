@@ -2,17 +2,7 @@
     "use strict";
 
     const data = window.FBG_DEMO_DATA;
-    const comparison = document.getElementById("comparison");
-
-    function openLinkedTable() {
-        const id = window.location.hash.slice(1);
-        if (id === "wavelets" || id === "findings") {
-            document.getElementById(id).open = true;
-        }
-    }
-
-    openLinkedTable();
-    window.addEventListener("hashchange", openLinkedTable);
+    const comparison = document.getElementById("comparison-interactive");
     if (!comparison || !Array.isArray(data?.channels)) return;
 
     const select = comparison.querySelector("select[data-metric]");
@@ -211,6 +201,4 @@
     select.addEventListener("change", render);
     render();
     comparison.hidden = false;
-    const compareLink = document.querySelector('nav a[href="#comparison"]');
-    if (compareLink) compareLink.hidden = false;
 })();

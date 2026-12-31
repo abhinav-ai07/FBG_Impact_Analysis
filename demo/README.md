@@ -13,6 +13,10 @@ Then open `http://localhost:8765/`.
 
 ## Suggested demo
 
+The numbered navigation shows one stage at a time. Use **Continue** to
+advance, or choose any stage directly. The recording and results each keep
+their optional details below the main view.
+
 1. **Recording.** Start with Expert 12. In **Raw**, the bare-fiber trace
    spikes near three seconds. In **Filtered**, compare the same interval and
    vertical scale after Savitzky–Golay smoothing.

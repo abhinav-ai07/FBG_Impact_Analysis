@@ -414,7 +414,8 @@
     renderVotes();
     if (typeof ResizeObserver === "function") {
         const observer = new ResizeObserver(() => {
-            if (Math.max(240, waveform.clientWidth || 640) !== plot.width) render();
+            const width = waveform.clientWidth;
+            if (width && Math.max(240, width) !== plot.width) render();
         });
         observer.observe(waveform);
     } else {
