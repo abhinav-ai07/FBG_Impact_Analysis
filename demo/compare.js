@@ -3,6 +3,16 @@
 
     const data = window.FBG_DEMO_DATA;
     const comparison = document.getElementById("comparison");
+
+    function openLinkedTable() {
+        const id = window.location.hash.slice(1);
+        if (id === "wavelets" || id === "findings") {
+            document.getElementById(id).open = true;
+        }
+    }
+
+    openLinkedTable();
+    window.addEventListener("hashchange", openLinkedTable);
     if (!comparison || !Array.isArray(data?.channels)) return;
 
     const select = comparison.querySelector("select[data-metric]");

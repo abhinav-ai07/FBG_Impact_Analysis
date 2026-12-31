@@ -13,23 +13,20 @@ Then open `http://localhost:8765/`.
 
 ## Suggested demo
 
-1. Open the signal explorer. Expert 12 starts on the raw traces near an early
-   bare-fiber excursion.
-2. Switch to **Filtered** to compare the same interval after Savitzky–Golay
-   smoothing. The vertical scale matches the raw view by default. Select
-   **Full recording** to put the excursion in context.
-3. Open Expert 9 to compare a different response. Review the detector votes
-   separately from the displayed transient window.
-4. Open **Pipeline** and expand the nine phases for their inputs, methods, and
-   outputs.
-5. Open **Compare** to choose one of five wavelet measures or four engineering
-   indices. Start with detail energy, then switch to detail share to see how
-   their rankings differ.
-6. Use the full wavelet and engineering tables to discuss the results, sample
-   sizes, and experimental limitations.
+1. **Recording.** Start with Expert 12. In **Raw**, the bare-fiber trace
+   spikes near three seconds. In **Filtered**, compare the same interval and
+   vertical scale after Savitzky–Golay smoothing.
+2. **Pipeline.** Explain the three steps: prepare the signals, detect and
+   measure the response, and compare the sensors. Expand **View all nine
+   phases** for the algorithms and outputs.
+3. **Results.** Compare detail energy, then switch to detail share. Bare fiber
+   led on the first measure and steel led on the second. The averages are
+   based on 12 flagged traces. Expand the results tables for the other metrics.
 
 With the chart focused, use the left and right arrow keys to inspect individual
-samples. CSV export contains the displayed time range, signal type, and sensors.
+samples. **Recording options and detector votes** contains the time range,
+sensor toggles, scale setting, detector votes, and CSV export. The download
+uses the displayed time range, signal type, and sensors.
 
 ## Data provenance
 

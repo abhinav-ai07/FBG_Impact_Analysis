@@ -2,8 +2,11 @@
     "use strict";
 
     const data = window.FBG_DEMO_DATA;
+    const explorer = document.getElementById("signal-demo");
+    const recordingOptions = document.getElementById("recording-options");
     const trialSelect = document.getElementById("trial");
     const channelControls = document.getElementById("channels");
+    const legend = document.getElementById("signal-legend");
     const waveform = document.getElementById("waveform");
     const readout = document.getElementById("readout");
     const windowNote = document.getElementById("window-note");
@@ -14,10 +17,15 @@
     const dashPatterns = { FBG2: "", FBG1: "7 3", FBG3: "2 3" };
 
     if (!data || !data.trials.length) {
-        waveform.textContent = "The recording data could not be loaded.";
-        download.disabled = true;
+        const message = document.createElement("p");
+        message.className = "notice";
+        message.textContent = "The recording data could not be loaded.";
+        explorer.replaceWith(message);
         return;
     }
+
+    explorer.hidden = false;
+    recordingOptions.hidden = false;
 
     for (const trial of data.trials) {
         trialSelect.add(new Option(`Expert ${trial.id}`, trial.id));
@@ -26,6 +34,15 @@
         ? "12"
         : String(data.trials[0].id);
 
+    function makeSwatch(channel) {
+        const swatch = document.createElement("span");
+        swatch.className = "channel-line";
+        swatch.style.color = channel.color;
+        swatch.style.borderTopStyle = { FBG1: "dashed", FBG3: "dotted" }[channel.id] || "solid";
+        swatch.setAttribute("aria-hidden", "true");
+        return swatch;
+    }
+
     const channelInputs = data.channels.map(channel => {
         const label = document.createElement("label");
         label.className = "channel-option";
@@ -33,12 +50,7 @@
         input.type = "checkbox";
         input.checked = true;
         input.value = channel.id;
-        const swatch = document.createElement("span");
-        swatch.className = "channel-line";
-        swatch.style.color = channel.color;
-        swatch.style.borderTopStyle = { FBG1: "dashed", FBG3: "dotted" }[channel.id] || "solid";
-        swatch.setAttribute("aria-hidden", "true");
-        label.append(input, swatch, document.createTextNode(channel.name));
+        label.append(input, makeSwatch(channel), document.createTextNode(channel.name));
         channelControls.append(label);
         return input;
     });
@@ -110,6 +122,12 @@
     function render() {
         const selection = currentSelection();
         const { trial, mode, windowMode, channels, first, last } = selection;
+        legend.replaceChildren(...channels.map(channel => {
+            const item = document.createElement("li");
+            item.append(makeSwatch(channel), document.createTextNode(channel.name));
+            return item;
+        }));
+        legend.hidden = channels.length === 0;
         const time = trial.time;
         const start = time[first];
         const end = time[last];
@@ -266,9 +284,9 @@
         plot = { ...selection, svg, width, height, bounds, x, y };
         download.disabled = channels.length === 0;
         if (windowMode === "focus") {
-            windowNote.textContent = `Showing ${start.toFixed(2)}–${end.toFixed(2)} s around an early change in the filtered bare-fiber trace. All channels share this time window.`;
+            windowNote.textContent = `Transient view · ${start.toFixed(2)}–${end.toFixed(2)} s`;
         } else {
-            windowNote.textContent = `Showing the complete ${end.toFixed(2)} s recording. The shaded band marks the focus window.`;
+            windowNote.textContent = `Full recording · ${end.toFixed(2)} s. The shaded band marks the transient view.`;
         }
         const initial = closestIndex(time, trial.focusCenter ?? (start + end) / 2, first, last);
         showSample(cursorIndex < first || cursorIndex > last ? initial : cursorIndex);
