@@ -13,19 +13,17 @@ Then open `http://localhost:8765/`.
 
 ## Suggested demo
 
-The numbered navigation shows one stage at a time. Use **Continue** to
-advance, or choose any stage directly. The recording and results each keep
-their optional details below the main view.
+The numbered navigation shows four stages with six presentation points each.
+Use **Continue** to advance, or choose a stage directly.
 
-1. **Recording.** Start with Expert 12. In **Raw**, the bare-fiber trace
-   spikes near three seconds. In **Filtered**, compare the same interval and
-   vertical scale after Savitzky–Golay smoothing.
-2. **Pipeline.** Explain the three steps: prepare the signals, detect and
-   measure the response, and compare the sensors. Expand **View all nine
-   phases** for the algorithms and outputs.
-3. **Results.** Compare detail energy, then switch to detail share. Bare fiber
-   led on the first measure and steel led on the second. The averages are
-   based on 12 flagged traces. Expand the results tables for the other metrics.
+1. **Introduction.** Describe the experiment and the three sensor installations.
+2. **Methodology.** Expand **Explore a recorded impact** and switch Expert 12
+   from **Raw** to **Filtered** on the same vertical scale. **View all nine
+   phases** explains the algorithms and their outputs.
+3. **System Architecture.** Follow the data from disk through the Python runner
+   and see how the demo packages saved results for offline viewing.
+4. **Results and Discussion.** Expand **Compare sensor measurements** and switch
+   from detail energy to detail share. Use the tables to review the full results.
 
 With the chart focused, use the left and right arrow keys to inspect individual
 samples. **Recording options and detector votes** contains the time range,

@@ -29,83 +29,93 @@
     <section class="intro" id="top" aria-labelledby="hero-title">
       <div class="hero shell">
         <h1 id="hero-title">How do fiber sensors respond to an <em>impact?</em></h1>
-        <p class="hero-deck">When a fiber Bragg grating bends or stretches, the wavelength of light it reflects shifts. We used seven drop-weight recordings to compare bare fiber with copper and steel packaging.</p>
       </div>
     </section>
 
     <div class="shell walkthrough">
       <nav class="steps" id="demo-steps" aria-label="Demo stages">
         <ol role="list">
-          <li><a href="#explorer"><span class="step-number" aria-hidden="true">1</span> Recording</a></li>
-          <li><a href="#method"><span class="step-number" aria-hidden="true">2</span> Pipeline</a></li>
-          <li><a href="#comparison"><span class="step-number" aria-hidden="true">3</span> Results</a></li>
+          <li><a href="#introduction"><span class="step-number" aria-hidden="true">1</span> Introduction</a></li>
+          <li><a href="#method"><span class="step-number" aria-hidden="true">2</span> Methodology</a></li>
+          <li><a href="#architecture"><span class="step-number" aria-hidden="true">3</span> System Architecture</a></li>
+          <li><a href="#comparison"><span class="step-number" aria-hidden="true">4</span> Results and Discussion</a></li>
         </ol>
       </nav>
 
-      <section class="section" data-stage id="explorer" aria-labelledby="explorer-title">
-        <div class="section-head">
-          <h2 id="explorer-title">See the impact signal</h2>
-          <p>In Expert 12, the bare fiber spikes near <strong>3 seconds</strong>. Switch to <strong>Filtered</strong> to see the peak shrink from 75.3 to 18.4 picometers (pm).</p>
-        </div>
-        <div class="explorer" id="signal-demo" hidden>
-          <div class="controls">
-            <label class="control-label" for="trial">Recording <select id="trial" aria-label="Recording"></select></label>
-            <fieldset class="segment"><legend>Signal</legend><div>
-              <label><input name="mode" type="radio" value="raw" checked><span>Raw</span></label>
-              <label><input name="mode" type="radio" value="filtered"><span>Filtered</span></label>
-            </div></fieldset>
-          </div>
-          <ul id="signal-legend" class="signal-legend" aria-label="Sensors shown" role="list"></ul>
-          <div id="waveform" class="waveform"></div>
-          <div class="chart-footer">
-            <p id="window-note"></p>
-            <p id="readout"></p>
-          </div>
-        </div>
-        <details class="disclosure" id="recording-options" hidden>
-          <summary>Recording options and detector votes</summary>
-          <div class="disclosure-body">
-            <div class="controls advanced-controls">
-              <fieldset class="segment"><legend>Time range</legend><div>
-                <label><input name="window" type="radio" value="focus" checked><span>Transient</span></label>
-                <label><input name="window" type="radio" value="full"><span>Full recording</span></label>
-              </div></fieldset>
-              <label class="channel-option"><input id="shared-scale" type="checkbox" checked> Match raw and filtered scale</label>
-              <button id="download" class="button secondary download" type="button">Download CSV</button>
-            </div>
-            <div id="channels" class="channel-options" role="group" aria-label="Visible sensor channels"></div>
-            <div class="detector-card">
-              <div><h3>Detector votes</h3><p>Two or more votes flag a trace for analysis. The votes cover the full recording and can refer to different times.</p></div>
-              <div class="table-scroll" tabindex="0" role="region" aria-label="Detector votes table">
-                <table>
-                  <thead><tr><th scope="col">Sensor</th><th scope="col">Peak</th><th scope="col">Threshold</th><th scope="col">Derivative</th><th scope="col">Change point</th><th scope="col">Decision</th></tr></thead>
-                  <tbody id="votes"></tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        </details>
-        <noscript>
-          <figure class="recording-preview">
-            <img src="./assets/hero-signal.png" width="1140" height="512" alt="Raw wavelength shifts in Expert 12. Bare fiber spikes near 3 seconds.">
-            <figcaption>Expert 12. Green shows bare fiber, orange shows copper, and blue shows steel. Enable JavaScript to switch recordings or filter the signal.</figcaption>
-          </figure>
-        </noscript>
+      <section class="section" data-stage id="introduction" aria-labelledby="introduction-title">
+        <h2 class="stage-title" id="introduction-title">Introduction</h2>
+        <ul class="narrative" role="list">
+          <li>We studied how fiber Bragg grating (FBG) sensors respond to short impacts.</li>
+          <li>An FBG reflects a specific wavelength of light, which shifts when the fiber stretches or compresses.</li>
+          <li>We used seven drop-weight recordings sampled 50 times per second.</li>
+          <li>Each recording contains traces from bare, copper-packaged, and steel-cased fiber.</li>
+          <li>Our goal was to see how sensor packaging affects the recorded response.</li>
+          <li>We compared the size, timing, and fast changes of the sensor signals.</li>
+        </ul>
         <div class="stage-actions">
-          <a class="button next-stage" href="#method">Continue to pipeline <span aria-hidden="true">→</span></a>
+          <a class="button next-stage" href="#method">Continue to methodology <span aria-hidden="true">→</span></a>
         </div>
       </section>
 
       <section class="section" data-stage id="method" aria-labelledby="method-title">
-        <div class="section-head">
-          <h2 id="method-title">Follow the pipeline</h2>
-          <p>PGMSIF stands for Physics-Guided Multi-Domain Signal Intelligence Framework. The pipeline turns recorded wavelengths into measurements you can compare.</p>
-        </div>
-        <ol class="pipeline-overview" role="list">
-          <li><h3>Prepare the signals</h3><p>Load each recording, set a baseline, and smooth the traces.</p></li>
-          <li><h3>Detect and measure</h3><p>Flag possible impacts, then measure the peaks, timing, and fast changes.</p></li>
-          <li><h3>Compare the sensors</h3><p>Summarize the measurements by sensor type and look for patterns.</p></li>
-        </ol>
+        <h2 class="stage-title" id="method-title">Methodology</h2>
+        <ul class="narrative" role="list">
+          <li>Load each recording and check its timestamps and sensor readings.</li>
+          <li>Subtract each sensor’s average over the first 100 samples to set its baseline.</li>
+          <li>Compare four smoothing filters and use the Savitzky–Golay output for detection.</li>
+          <li>Flag a trace when at least two of four detectors vote for a possible impact.</li>
+          <li>Measure peaks and timing, then use Fourier and wavelet analysis to describe the signal.</li>
+          <li>Group the measurements by sensor type and use scores and exploratory models to compare them.</li>
+        </ul>
+        <details class="disclosure" id="explorer">
+          <summary>Explore a recorded impact</summary>
+          <div class="disclosure-body">
+            <div class="explorer" id="signal-demo" hidden>
+              <div class="controls">
+                <label class="control-label" for="trial">Recording <select id="trial" aria-label="Recording"></select></label>
+                <fieldset class="segment"><legend>Signal</legend><div>
+                  <label><input name="mode" type="radio" value="raw" checked><span>Raw</span></label>
+                  <label><input name="mode" type="radio" value="filtered"><span>Filtered</span></label>
+                </div></fieldset>
+              </div>
+              <ul id="signal-legend" class="signal-legend" aria-label="Sensors shown" role="list"></ul>
+              <div id="waveform" class="waveform"></div>
+              <div class="chart-footer">
+                <p id="window-note"></p>
+                <p id="readout"></p>
+              </div>
+            </div>
+            <details class="disclosure" id="recording-options" hidden>
+              <summary>Recording options and detector votes</summary>
+              <div class="disclosure-body">
+                <div class="controls advanced-controls">
+                  <fieldset class="segment"><legend>Time range</legend><div>
+                    <label><input name="window" type="radio" value="focus" checked><span>Transient</span></label>
+                    <label><input name="window" type="radio" value="full"><span>Full recording</span></label>
+                  </div></fieldset>
+                  <label class="channel-option"><input id="shared-scale" type="checkbox" checked> Match raw and filtered scale</label>
+                  <button id="download" class="button secondary download" type="button">Download CSV</button>
+                </div>
+                <div id="channels" class="channel-options" role="group" aria-label="Visible sensor channels"></div>
+                <div class="detector-card">
+                  <div><h3>Detector votes</h3><p>Two or more votes flag a trace for analysis. The votes cover the full recording and can refer to different times.</p></div>
+                  <div class="table-scroll" tabindex="0" role="region" aria-label="Detector votes table">
+                    <table>
+                      <thead><tr><th scope="col">Sensor</th><th scope="col">Peak</th><th scope="col">Threshold</th><th scope="col">Derivative</th><th scope="col">Change point</th><th scope="col">Decision</th></tr></thead>
+                      <tbody id="votes"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </details>
+            <noscript>
+              <figure class="recording-preview">
+                <img src="./assets/hero-signal.png" width="1140" height="512" alt="Raw wavelength shifts in Expert 12. Bare fiber spikes near 3 seconds.">
+                <figcaption>Expert 12. Green shows bare fiber, orange shows copper, and blue shows steel. Enable JavaScript to switch recordings or filter the signal.</figcaption>
+              </figure>
+            </noscript>
+          </div>
+        </details>
         <details class="disclosure">
           <summary>View all nine phases</summary>
           <div class="disclosure-body">
@@ -160,27 +170,45 @@
           </div>
         </details>
         <div class="stage-actions">
-          <a class="button secondary" href="#explorer"><span aria-hidden="true">←</span> Recording</a>
+          <a class="button secondary" href="#introduction"><span aria-hidden="true">←</span> Introduction</a>
+          <a class="button next-stage" href="#architecture">Continue to architecture <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+
+      <section class="section" data-stage id="architecture" aria-labelledby="architecture-title">
+        <h2 class="stage-title" id="architecture-title">System Architecture</h2>
+        <ul class="narrative" role="list">
+          <li>The <code>raw_data/</code> folder stores the original timestamps and sensor readings.</li>
+          <li><code>run_pipeline.py</code> validates the files and starts a fresh run under <code>runs/</code>.</li>
+          <li><code>phase3_main.py</code> prepares the traces, and <code>phase4.py</code> records the detector votes.</li>
+          <li>Later stages write CSV tables and plots, and the runner saves a report.</li>
+          <li><code>demo/export_data.py</code> packages raw and filtered traces plus archived results into <code>demo-data.js</code>.</li>
+          <li><code>demo/index.html</code> loads that snapshot in the browser for offline charts and comparisons.</li>
+        </ul>
+        <div class="stage-actions">
+          <a class="button secondary" href="#method"><span aria-hidden="true">←</span> Methodology</a>
           <a class="button next-stage" href="#comparison">Continue to results <span aria-hidden="true">→</span></a>
         </div>
       </section>
 
       <section class="section" data-stage aria-labelledby="comparison-title" id="comparison">
-        <div class="section-head">
-          <h2 id="comparison-title">Compare the sensors</h2>
-          <p>Start with <strong>Detail energy</strong>, then switch to <strong>Detail share</strong>. The two measures highlight different parts of the signal.</p>
-        </div>
-        <div class="comparison-panel">
-          <div id="comparison-interactive" hidden>
+        <h2 class="stage-title" id="comparison-title">Results and Discussion</h2>
+        <ul class="narrative" role="list">
+          <li>The detectors flagged 12 of 21 traces (seven bare, three copper, and two steel).</li>
+          <li>In Expert 12, smoothing reduced the bare-fiber peak near three seconds from 75.3 to 18.4 pm.</li>
+          <li>Bare fiber had the highest average wavelet detail energy at 785.8 pm².</li>
+          <li>Steel had the highest average share of energy in fast changes at 58.8%.</li>
+          <li>Steel also had the highest average Dynamic Response Index at 0.977, based on two flagged traces.</li>
+          <li>Fast changes can include noise, and the small, uneven sample leaves the overall sensor ranking open.</li>
+        </ul>
+        <details class="disclosure" id="comparison-interactive" hidden>
+          <summary>Compare sensor measurements</summary>
+          <div class="disclosure-body comparison-panel">
             <label class="control-label">Measurement <select data-metric></select></label>
             <div id="comparison-chart"></div>
             <p id="comparison-note" aria-live="polite" aria-atomic="true"></p>
           </div>
-          <aside class="result-takeaway" aria-labelledby="takeaway-title">
-            <h3 id="takeaway-title">Which sensor picked up fast changes?</h3>
-            <p><strong>Bare fiber</strong> had the highest average detail energy (785.8 pm²). <strong>Steel</strong> had the largest share of energy in fast changes (58.8%). The comparison covers 12 flagged traces, including only two for steel. Noise can also contribute to fast changes.</p>
-          </aside>
-        </div>
+        </details>
 
         <div class="result-tables">
           <details class="disclosure" id="wavelets">
@@ -238,8 +266,8 @@
           </details>
         </div>
         <div class="stage-actions">
-          <a class="button secondary" href="#method"><span aria-hidden="true">←</span> Pipeline</a>
-          <a class="button secondary" href="#explorer">Back to recording</a>
+          <a class="button secondary" href="#architecture"><span aria-hidden="true">←</span> System Architecture</a>
+          <a class="button secondary" href="#introduction">Back to introduction</a>
         </div>
       </section>
     </div>
