@@ -346,6 +346,13 @@ def calculate_entropy(signal_corrected, event_start_idx, event_end_idx, bins="fd
     window = signal[event_start_idx:event_end_idx + 1]
     if len(window) < 2:
         return np.nan
+    if isinstance(bins, str) and bins == "fd":
+        # Nearly constant recordings with a single spike can otherwise allocate
+        # billions of empty bins. Preserve the usual Freedman-Diaconis rule.
+        q1, q3 = np.percentile(window, [25, 75])
+        bin_width = 2 * (q3 - q1) / np.cbrt(len(window))
+        if bin_width > 0 and np.ptp(window) > 65536 * bin_width:
+            bins = 65536
     counts, _ = np.histogram(window, bins=bins)
     total = counts.sum()
     if total == 0:

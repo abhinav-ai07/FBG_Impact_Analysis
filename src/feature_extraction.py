@@ -57,7 +57,8 @@ FEATURE_UNITS = {
 }
 
 
-def extract_features_for_signal(time_series, signal_series, impact_detected=True, baseline_samples=100):
+def extract_features_for_signal(time_series, signal_series, impact_detected=True, baseline_samples=100,
+                                *, trigger_times=None):
     """
     Extract Phase 5 engineering features for a single FBG signal.
     
@@ -103,12 +104,13 @@ def extract_features_for_signal(time_series, signal_series, impact_detected=True
     # ----------------------------------------------------
     # IMPACT CASE: Use Phase 4 detected event boundaries
     # ----------------------------------------------------
-    p_res, p_t, _, _, _, _, _ = detect_peak(time_series, signal_series)
-    t_res, t_t, _, _, _, _, _ = detect_threshold(time_series, signal_series)
-    d_res, d_t, _, _, _, _, _ = detect_derivative(time_series, signal_series)
-    c_res, c_t, _, _, _, _, _ = detect_changepoint(time_series, signal_series)
-    
-    triggers = [tm for res, tm in [(p_res, p_t), (t_res, t_t), (d_res, d_t), (c_res, c_t)] if res and tm is not None]
+    triggers = trigger_times
+    if triggers is None:
+        triggers = []
+        for detector in (detect_peak, detect_threshold, detect_derivative, detect_changepoint):
+            fired, timestamp, *_ = detector(time_series, signal_series)
+            if fired and timestamp is not None:
+                triggers.append(timestamp)
     
     if not triggers:
         # Fallback if no specific method timestamp was captured

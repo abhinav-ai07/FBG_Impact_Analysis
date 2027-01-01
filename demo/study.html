@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101e3b">
+  <meta name="description" content="Explore measured fiber Bragg grating impact signals and the PGMSIF analysis workflow.">
+  <title>Study data | PGMSIF</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23101e3b'/%3E%3Cpath d='M8 14v4m4-8v12m4-16v20m4-16v12m4-8v4' stroke='%236becae' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./assets/demo-data.js" defer></script>
+  <script src="./app.js" defer></script>
+  <script src="./compare.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="./index.html" aria-label="PGMSIF home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span>PGMSIF<span class="brand-subtitle"> / FBG IMPACT ANALYSIS</span></span>
+      </a>
+      <img class="national-flag" src="./assets/india-flag.svg" width="42" height="28" alt="Flag of India">
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="intro" id="top">
+      <div class="hero shell">
+        <h1>Study recordings</h1>
+        <p>Seven archived drop-weight experiments from RV College of Engineering</p>
+      </div>
+    </section>
+    <div class="shell section">
+      <a class="text-link" href="./index.html">← Analyze raw recordings</a>
+        <details class="disclosure" id="explorer" open>
+          <summary>Explore a recorded impact</summary>
+          <div class="disclosure-body">
+            <div class="explorer" id="signal-demo" hidden>
+              <div class="controls">
+                <label class="control-label" for="trial">Recording <select id="trial" aria-label="Recording"></select></label>
+                <fieldset class="segment"><legend>Signal</legend><div>
+                  <label><input name="mode" type="radio" value="raw" checked><span>Raw</span></label>
+                  <label><input name="mode" type="radio" value="filtered"><span>Filtered</span></label>
+                </div></fieldset>
+              </div>
+              <ul id="signal-legend" class="signal-legend" aria-label="Sensors shown" role="list"></ul>
+              <div id="waveform" class="waveform"></div>
+              <div class="chart-footer">
+                <p id="window-note"></p>
+                <p id="readout"></p>
+              </div>
+            </div>
+            <details class="disclosure" id="recording-options" hidden>
+              <summary>Recording options and detector votes</summary>
+              <div class="disclosure-body">
+                <div class="controls advanced-controls">
+                  <fieldset class="segment"><legend>Time range</legend><div>
+                    <label><input name="window" type="radio" value="focus" checked><span>Transient</span></label>
+                    <label><input name="window" type="radio" value="full"><span>Full recording</span></label>
+                  </div></fieldset>
+                  <label class="channel-option"><input id="shared-scale" type="checkbox" checked> Match raw and filtered scale</label>
+                  <button id="download" class="button secondary download" type="button">Download CSV</button>
+                </div>
+                <div id="channels" class="channel-options" role="group" aria-label="Visible sensor channels"></div>
+                <div class="detector-card">
+                  <div><h3>Detector votes</h3><p>Two or more votes flag a trace for analysis. The votes cover the full recording and can refer to different times.</p></div>
+                  <div class="table-scroll" tabindex="0" role="region" aria-label="Detector votes table">
+                    <table>
+                      <thead><tr><th scope="col">Sensor</th><th scope="col">Peak</th><th scope="col">Threshold</th><th scope="col">Derivative</th><th scope="col">Change point</th><th scope="col">Decision</th></tr></thead>
+                      <tbody id="votes"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </details>
+            <noscript>
+              <figure class="recording-preview">
+                <img src="./assets/hero-signal.png" width="1140" height="512" alt="Raw wavelength shifts in Expert 12. Bare fiber spikes near 3 seconds.">
+                <figcaption>Expert 12. Green shows bare fiber, orange shows copper, and blue shows steel. Enable JavaScript to switch recordings or filter the signal.</figcaption>
+              </figure>
+            </noscript>
+          </div>
+        </details>
+        <details class="disclosure">
+          <summary>View all nine phases</summary>
+          <div class="disclosure-body">
+            <div class="pipeline-grid">
+              <section class="pipeline-group" aria-labelledby="prepare-title">
+                <h3 id="prepare-title">Prepare the signals</h3>
+                <details data-phase="1"><summary><span>Phase 1</span> Load recordings</summary>
+                  <p>Read timestamps and three wavelength channels from each tab-separated recording. Check the file layout, finite readings, and regular 50 Hz sampling.</p>
+                  <p class="phase-output"><strong>Output</strong> Three synchronized sensor traces per recording.</p>
+                </details>
+                <details data-phase="2"><summary><span>Phase 2</span> Set the baseline</summary>
+                  <p>Subtract each sensor’s average over the first 100 samples. This shows how far each reading moved from its estimated starting level.</p>
+                  <p class="phase-output"><strong>Output</strong> Wavelength shift over time.</p>
+                </details>
+                <details data-phase="3"><summary><span>Phase 3</span> Filter the signals</summary>
+                  <p>Compare moving average, median, Butterworth low-pass, and Savitzky–Golay filters. The pipeline exports the Savitzky–Golay trace for detection.</p>
+                  <p class="phase-output"><strong>Output</strong> Filtered traces and a noise comparison.</p>
+                </details>
+              </section>
+              <section class="pipeline-group" aria-labelledby="measure-title">
+                <h3 id="measure-title">Detect and measure</h3>
+                <details data-phase="4"><summary><span>Phase 4</span> Flag possible impacts</summary>
+                  <p>Peak, amplitude threshold, derivative, and change-point detectors each vote. A trace gets flagged when at least two detectors vote yes.</p>
+                  <p class="phase-output"><strong>Output</strong> Individual votes and a decision for each trace.</p>
+                </details>
+                <details data-phase="5"><summary><span>Phase 5</span> Measure the waveform</summary>
+                  <p>Start near the earliest positive detector time. Measure the peak shift, rise time, width, and recovery where available.</p>
+                  <p class="phase-output"><strong>Output</strong> Time measurements for each flagged trace.</p>
+                </details>
+                <details data-phase="6"><summary><span>Phase 6</span> Measure fast changes</summary>
+                  <p>Use roughly two seconds around the detector time. The fast Fourier transform finds frequency content, and a four-level db4 wavelet transform separates slower and faster changes.</p>
+                  <p class="phase-output"><strong>Output</strong> Frequency and wavelet measurements.</p>
+                </details>
+              </section>
+              <section class="pipeline-group" aria-labelledby="compare-title">
+                <h3 id="compare-title">Compare installations</h3>
+                <details data-phase="7"><summary><span>Phase 7</span> Summarize the groups</summary>
+                  <p>Group the measurements by sensor installation. Calculate counts, averages, spread, and confidence intervals where enough values exist.</p>
+                  <p class="phase-output"><strong>Output</strong> Statistical comparisons with sample sizes.</p>
+                </details>
+                <details data-phase="8"><summary><span>Phase 8</span> Build engineering scores</summary>
+                  <p>Scale selected measurements using the dataset’s range. Combine them into scores for strain transfer, packaging efficiency, signal integrity, and response dynamics.</p>
+                  <p class="phase-output"><strong>Output</strong> DSTI, PEI, SII, and DRI on a 0–1 scale.</p>
+                </details>
+                <details data-phase="9"><summary><span>Phase 9</span> Explore feature patterns</summary>
+                  <p>Use 24 measurements per flagged trace. PCA and UMAP make two-dimensional maps, clustering explores groups, and an autoencoder learns to reconstruct the measurements. A Random Forest helps inspect feature contributions.</p>
+                  <p class="phase-output"><strong>Output</strong> Exploratory patterns for the 12 flagged cases.</p>
+                </details>
+              </section>
+            </div>
+            <a class="text-link" href="https://github.com/abhinav-ai07/FBG_Impact_Analysis/blob/59ee17b948fce509e20c0ad7f0a9e15cf84ca1bf/PIPELINE.md">Read the pipeline documentation</a>
+          </div>
+        </details>
+        <details class="disclosure" id="comparison-interactive" hidden>
+          <summary>Compare sensor measurements</summary>
+          <div class="disclosure-body comparison-panel">
+            <label class="control-label">Measurement <select data-metric></select></label>
+            <div id="comparison-chart"></div>
+            <p id="comparison-note" aria-live="polite" aria-atomic="true"></p>
+          </div>
+        </details>
+
+        <div class="result-tables">
+          <details class="disclosure" id="wavelets">
+            <summary>Full wavelet results</summary>
+            <div class="disclosure-body">
+              <div class="findings-grid">
+                <div class="score-card wavelet-card">
+                  <table class="wavelet-scores" aria-label="Average wavelet metrics by sensor">
+                    <thead><tr><th scope="col">Measure</th><th scope="col">Bare fiber <small>7 flagged</small></th><th scope="col">Copper <small>3 flagged</small></th><th scope="col">Steel <small>2 flagged</small></th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">Wavelet energy</th><td>52,970</td><td>1,704</td><td>100.5</td></tr>
+                      <tr><th scope="row">Approximation energy</th><td>52,190</td><td>1,037</td><td>39.75</td></tr>
+                      <tr><th scope="row">Detail energy</th><td class="wavelet-high">785.8</td><td>666.4</td><td>60.71</td></tr>
+                      <tr><th scope="row">Wavelet entropy <small>bits</small></th><td>0.646</td><td>1.513</td><td>1.851</td></tr>
+                      <tr><th scope="row">Detail share</th><td>14.3%</td><td>40.2%</td><td class="wavelet-high">58.8%</td></tr>
+                    </tbody>
+                  </table>
+                  <p class="table-note">Energy is in squared picometers (pm²). Approximation captures slow changes. Detail captures fast changes. Entropy describes how evenly the energy spreads across wavelet bands.</p>
+                </div>
+                <aside class="interpretation wavelet-takeaway">
+                  <h3>Which sensor captured the transient best?</h3>
+                  <p>Bare fiber had the highest average detail energy, driven largely by Expert 10. Steel had the largest share of its energy in fast changes and the lowest total energy.</p>
+                  <p>Fast changes can include noise. The small, uneven set of flagged recordings leaves the overall ranking inconclusive.</p>
+                  <a class="text-link" href="https://github.com/abhinav-ai07/FBG_Impact_Analysis/blob/59ee17b948fce509e20c0ad7f0a9e15cf84ca1bf/results/phase6/phase6_multidomain_features.csv">View the archived wavelet results</a>
+                </aside>
+              </div>
+            </div>
+          </details>
+
+          <details class="disclosure" id="findings">
+            <summary>Engineering scores</summary>
+            <div class="disclosure-body">
+              <div class="findings-grid">
+                <div class="score-card">
+                  <div class="table-scroll" tabindex="0" role="region" aria-label="Mean score comparison">
+                    <table class="scores">
+                      <thead><tr><th scope="col">Installation</th><th scope="col">DSTI</th><th scope="col">PEI</th><th scope="col">SII</th><th scope="col">DRI</th></tr></thead>
+                      <tbody>
+                        <tr class="bare-row"><th scope="row">Bare fiber <small>7 flagged</small></th><td style="--v:58.8%">0.588</td><td style="--v:52.2%">0.522</td><td style="--v:87.3%">0.873</td><td style="--v:75.1%">0.751</td></tr>
+                        <tr class="copper-row"><th scope="row">Copper packaged <small>3 flagged</small></th><td style="--v:25.4%">0.254</td><td style="--v:39.6%">0.396</td><td style="--v:57.5%">0.575</td><td style="--v:79.4%">0.794</td></tr>
+                        <tr class="steel-row"><th scope="row">Steel cased <small>2 flagged</small></th><td style="--v:33.4%">0.334</td><td style="--v:34.5%">0.345</td><td style="--v:66.8%">0.668</td><td style="--v:97.7%">0.977</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <dl class="indices-key"><div><dt>DSTI</dt><dd>Dynamic Strain Transfer Index</dd></div><div><dt>PEI</dt><dd>Packaging Efficiency Index</dd></div><div><dt>SII</dt><dd>Signal Integrity Index</dd></div><div><dt>DRI</dt><dd>Dynamic Response Index</dd></div></dl>
+                </div>
+                <aside class="interpretation">
+                  <h3>Interpret the scores alongside the traces.</h3>
+                  <p>Bare fiber had the highest average DSTI, PEI, and SII among the flagged cases. Steel led on DRI, based on two cases.</p>
+                  <p>Mounting position and coupling can influence the signals. The small, uneven sample limits what the scores can say about packaging or performance on new recordings.</p>
+                  <a class="text-link" href="https://github.com/abhinav-ai07/FBG_Impact_Analysis/blob/59ee17b948fce509e20c0ad7f0a9e15cf84ca1bf/results/phase8/phase8_engineering_indices.csv">View the underlying results</a>
+                </aside>
+              </div>
+            </div>
+          </details>
+        </div>
+    </div>
+  </main>
+</body>
+</html>

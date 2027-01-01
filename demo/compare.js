@@ -3,6 +3,12 @@
 
     const data = window.FBG_DEMO_DATA;
     const comparison = document.getElementById("comparison-interactive");
+    function openLinkedSection() {
+        const target = document.getElementById(location.hash.slice(1));
+        if (target instanceof HTMLDetailsElement) target.open = true;
+    }
+    openLinkedSection();
+    window.addEventListener("hashchange", openLinkedSection);
     if (!comparison || !Array.isArray(data?.channels)) return;
 
     const select = comparison.querySelector("select[data-metric]");

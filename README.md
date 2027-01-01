@@ -9,9 +9,10 @@ measures their characteristics and explores differences between sensor configura
 
 ## Interactive demo
 
-Open `demo/index.html` in a browser to explore the seven recordings, compare the
-three sensor configurations and see how the pipeline flags impacts. See the
-[demo guide](demo/README.md) for a short presentation walkthrough.
+After installing the dependencies below, run `python -m demo.server --open`
+or double-click `demo/start.cmd` on Windows. Upload raw FBG files or run all
+seven study recordings and download a PDF impact report and CSV measurements.
+See the [demo guide](demo/README.md) for file formats and interpretation.
 
 ## Run the complete pipeline
 
